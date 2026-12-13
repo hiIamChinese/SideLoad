@@ -1,8 +1,11 @@
 # SideLoad
 
-基于 [Dhizuku](https://github.com/iamr0s/Dhizuku) 的静默 APK 安装器。
+[![Release](https://img.shields.io/github/v/release/hiIamChinese/SideLoad)](https://github.com/hiIamChinese/SideLoad/releases/latest)
+[![Download](https://img.shields.io/badge/download-APK-2ea44f)](https://github.com/hiIamChinese/SideLoad/releases/download/v1.0/SideLoad_1.0.apk)
 
-无需 Root，通过 DeviceOwner 权限实现静默安装与卸载。
+**直接下载：** [SideLoad_1.0.apk](https://github.com/hiIamChinese/SideLoad/releases/download/v1.0/SideLoad_1.0.apk)（125 KB）
+
+基于 [Dhizuku](https://github.com/iamr0s/Dhizuku) 的静默 APK 安装器。无需 Root。
 
 ## 功能
 
