@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="a11y_desc">短信中转巡检辅助服务。仅用于让系统把本应用登记为已启用的辅助服务，不读取界面内容、不模拟点击。可由用户随时关闭。</string>
+</resources>
