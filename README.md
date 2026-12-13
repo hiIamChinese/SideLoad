@@ -1,11 +1,11 @@
 # SideLoad
 
 [![Release](https://img.shields.io/github/v/release/hiIamChinese/SideLoad)](https://github.com/hiIamChinese/SideLoad/releases/latest)
-[![Download](https://img.shields.io/badge/download-APK-2ea44f)](https://github.com/hiIamChinese/SideLoad/releases/download/v1.0/SideLoad_1.0.apk)
+[![Download](https://img.shields.io/badge/download-APK-2ea44f)](https://github.com/hiIamChinese/SideLoad/releases/download/v1.1/SideLoad_1.1.apk)
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Download:** [SideLoad_1.0.apk](https://github.com/hiIamChinese/SideLoad/releases/download/v1.0/SideLoad_1.0.apk) (125 KB)
+**Download:** [SideLoad_1.1.apk](https://github.com/hiIamChinese/SideLoad/releases/download/v1.1/SideLoad_1.1.apk) (126 KB)
 
 A silent APK installer built on [Dhizuku](https://github.com/iamr0s/Dhizuku). No root required.
 
