@@ -109,6 +109,15 @@ assets/test/               Bundled test APKs
 
 This app cannot become the system default installer — that entry point is reserved by the system.
 
+## Feedback / Bug Reports
+
+Found a bug or have a suggestion?
+
+- **Email:** [19701859792@qq.com](mailto:19701859792@qq.com)
+- **Issues:** [github.com/hiIamChinese/SideLoad/issues](https://github.com/hiIamChinese/SideLoad/issues)
+
+When reporting a bug, please include: Android version, device model, install mode used, and the relevant log or error message.
+
 ## Signing
 
 **This project does not include a signing key.** Generate your own keystore before your first build.
