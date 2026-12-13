@@ -22,8 +22,8 @@ A silent APK installer built on [Dhizuku](https://github.com/iamr0s/Dhizuku). No
 | Mode | Requirement | Silent |
 |---|---|---|
 | System | None | ❌ Manual confirm |
-| Shizuku | Shizuku running | ✅ |
-| Dhizuku | Dhizuku activated + set as DeviceOwner | ✅ |
+| Shizuku | [Shizuku](https://github.com/RikkaApps/Shizuku) running | ✅ |
+| Dhizuku | [Dhizuku](https://github.com/iamr0s/Dhizuku) activated + set as DeviceOwner | ✅ |
 
 ## Build
 
@@ -73,6 +73,13 @@ cat /sdcard/Download/dhizuku_installer/install_out.txt
 - `REQUEST_DELETE_PACKAGES` — uninstall APKs
 - `BIND_DEVICE_ADMIN` — DeviceOwner management
 - `BIND_ACCESSIBILITY_SERVICE` — accessibility (optional)
+
+## Related Projects
+
+- [**Dhizuku**](https://github.com/iamr0s/Dhizuku) — DeviceOwner privilege delegation framework (Apache-2.0)
+- [**Shizuku**](https://github.com/RikkaApps/Shizuku) — ADB privilege delegation framework
+
+SideLoad talks to Dhizuku through its public content provider and AIDL interface. It does not bundle or modify either project.
 
 ## Project Structure
 
