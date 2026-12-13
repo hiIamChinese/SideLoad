@@ -1,0 +1,16 @@
+*.jks
+*.keystore
+keystore.properties
+key.properties
+build/
+out/
+/aligned.apk
+/base.apk
+*.apk
+!assets/test/*.apk
+.gradle/
+local.properties
+.idea/
+*.iml
+.DS_Store
+*.log
