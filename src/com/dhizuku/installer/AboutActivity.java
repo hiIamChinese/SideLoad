@@ -66,7 +66,7 @@ public final class AboutActivity extends Activity {
         LinearLayout.LayoutParams ulp = new LinearLayout.LayoutParams(-1, Ui.dp(this, 48));
         ulp.topMargin = Ui.dp(this, 32);
         upd.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { openProject(); }
+            public void onClick(View v) { checkUpdate(); }
         });
         root.addView(upd, ulp);
 
@@ -198,8 +198,148 @@ public final class AboutActivity extends Activity {
     }
 
 
-    private static final String PROJECT_URL = "";
+    private static final String PROJECT_URL = "https://github.com/hiIamChinese/SideLoad";
 
+
+    private void checkUpdate() {
+        final String cur = versionName();
+        Toast.makeText(this, "正在检查更新…", Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            public void run() {
+                String tag = null;
+                String err = null;
+                try {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(
+                            "https://api.github.com/repos/hiIamChinese/SideLoad/releases/latest")
+                            .openConnection();
+                    c.setConnectTimeout(5000);
+                    c.setReadTimeout(5000);
+                    c.setRequestProperty("User-Agent", "SideLoad");
+                    c.setRequestProperty("Accept", "application/vnd.github+json");
+                    int code = c.getResponseCode();
+                    if (code == 200) {
+                        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                        java.io.InputStream in = c.getInputStream();
+                        byte[] buf = new byte[4096];
+                        int n;
+                        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                        in.close();
+                        c.disconnect();
+                        String json = new String(bo.toByteArray(), "UTF-8");
+                        int ki = json.indexOf("tag_name");
+                        if (ki > 0) {
+                            int q1 = json.indexOf(34, ki + 10);
+                            int q2 = q1 > 0 ? json.indexOf(34, q1 + 1) : -1;
+                            if (q2 > q1) tag = json.substring(q1 + 1, q2);
+                        }
+                    } else if (code == 404) {
+                        tag = "";
+                    } else {
+                        err = "HTTP " + code;
+                    }
+                } catch (Throwable t) {
+                    err = t.getClass().getSimpleName();
+                }
+                final String fTag = tag;
+                final String fErr = err;
+                runOnUiThread(new Runnable() {
+                    public void run() { onCheckResult(cur, fTag, fErr); }
+                });
+            }
+        }).start();
+    }
+
+    private void onCheckResult(final String cur, String tag, String err) {
+        if (err != null) {
+            Toast.makeText(this, "检查失败（" + err + "），已打开项目页", Toast.LENGTH_LONG).show();
+            openProject();
+            return;
+        }
+        if (tag == null || tag.length() == 0) {
+            Toast.makeText(this, "GitHub 暂无发布版本", Toast.LENGTH_SHORT).show();
+            openProject();
+            return;
+        }
+        String t = tag;
+        if (t.startsWith("v") || t.startsWith("V")) t = t.substring(1);
+        if (cmpVersion(t, cur) > 0) {
+            showUpdateSheet(cur, tag);
+        } else {
+            Toast.makeText(this, "已是最新版本（v" + cur + "）", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private int cmpVersion(String a, String b) {
+        String[] x = a.split("\\.");
+        String[] y = b.split("\\.");
+        int n = Math.max(x.length, y.length);
+        for (int i = 0; i < n; i++) {
+            int vx = i < x.length ? num(x[i]) : 0;
+            int vy = i < y.length ? num(y[i]) : 0;
+            if (vx != vy) return vx > vy ? 1 : -1;
+        }
+        return 0;
+    }
+
+    private int num(String s) {
+        try {
+            return Integer.parseInt(s.trim());
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    private void showUpdateSheet(final String cur, final String tag) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(Ui.cardBg(this));
+        int p = Ui.dp(this, 20);
+        card.setPadding(p, p, p, Ui.dp(this, 16));
+
+        TextView t = new TextView(this);
+        t.setText("发现新版本");
+        t.setTextSize(17f);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setTextColor(Ui.TXT_MAIN);
+        card.addView(t, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView body = new TextView(this);
+        body.setText("当前版本：v" + cur + "\nGitHub 最新：" + tag);
+        body.setTextSize(13.5f);
+        body.setTextColor(Ui.TXT_SUB);
+        body.setLineSpacing(Ui.dp(this, 4), 1f);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
+        blp.topMargin = Ui.dp(this, 10);
+        card.addView(body, blp);
+
+        Button go = Ui.button(this, "打开下载页");
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(-1, Ui.dp(this, 48));
+        glp.topMargin = Ui.dp(this, 16);
+        card.addView(go, glp);
+
+        Button cancel = Ui.button(this, "取消");
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, Ui.dp(this, 48));
+        clp.topMargin = Ui.dp(this, 8);
+        card.addView(cancel, clp);
+
+        final Dialog d = Ui.centerDialog(this, card);
+        go.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { d.dismiss(); openReleases(); }
+        });
+        cancel.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { d.dismiss(); }
+        });
+        d.show();
+        Ui.slideUpIn(card);
+    }
+
+    private void openReleases() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PROJECT_URL + "/releases")));
+        } catch (Throwable t) {
+            Toast.makeText(this, "打不开链接：" + t, Toast.LENGTH_SHORT).show();
+        }
+    }
 
     private void openProject() {
         if (PROJECT_URL == null || PROJECT_URL.length() == 0) {
