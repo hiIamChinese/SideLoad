@@ -106,6 +106,15 @@ src/com/dhizuku/installer/
 
 本应用不能成为系统默认安装器（该入口被系统独占）。
 
+## 反馈与 Bug 报告
+
+遇到问题或有建议？
+
+- **邮箱：** [19701859792@qq.com](mailto:19701859792@qq.com)
+- **Issues：** [github.com/hiIamChinese/SideLoad/issues](https://github.com/hiIamChinese/SideLoad/issues)
+
+反馈 Bug 时请附上：Android 版本、机型、使用的安装方式、相关日志或报错信息。
+
 ## 签名说明
 
 **本项目不包含签名文件。** 首次构建前请自行生成 keystore。
