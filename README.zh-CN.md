@@ -22,8 +22,8 @@
 | 方式 | 前提 | 静默 |
 |---|---|---|
 | 系统安装 | 无 | ❌ 需手动确认 |
-| Shizuku 安装 | 已启动 Shizuku | ✅ |
-| Dhizuku 安装 | 已激活 Dhizuku 并设为 DeviceOwner | ✅ |
+| Shizuku 安装 | 已启动 [Shizuku](https://github.com/RikkaApps/Shizuku) | ✅ |
+| Dhizuku 安装 | 已激活 [Dhizuku](https://github.com/iamr0s/Dhizuku) 并设为 DeviceOwner | ✅ |
 
 ## 构建
 
@@ -73,6 +73,13 @@ cat /sdcard/Download/dhizuku_installer/install_out.txt
 - `REQUEST_DELETE_PACKAGES` — 卸载 APK
 - `BIND_DEVICE_ADMIN` — DeviceOwner 管理
 - `BIND_ACCESSIBILITY_SERVICE` — 辅助功能（可选）
+
+## 相关项目
+
+- [**Dhizuku**](https://github.com/iamr0s/Dhizuku) — DeviceOwner 权限代理框架（Apache-2.0）
+- [**Shizuku**](https://github.com/RikkaApps/Shizuku) — ADB 权限代理框架
+
+SideLoad 通过 Dhizuku 公开的 content provider 与 AIDL 接口调用，不内嵌、不修改上述项目。
 
 ## 目录结构
 
