@@ -3,101 +3,110 @@
 [![Release](https://img.shields.io/github/v/release/hiIamChinese/SideLoad)](https://github.com/hiIamChinese/SideLoad/releases/latest)
 [![Download](https://img.shields.io/badge/download-APK-2ea44f)](https://github.com/hiIamChinese/SideLoad/releases/download/v1.0/SideLoad_1.0.apk)
 
-**直接下载：** [SideLoad_1.0.apk](https://github.com/hiIamChinese/SideLoad/releases/download/v1.0/SideLoad_1.0.apk)（125 KB）
+**English** | [简体中文](README.zh-CN.md)
 
-基于 [Dhizuku](https://github.com/iamr0s/Dhizuku) 的静默 APK 安装器。无需 Root。
+**Download:** [SideLoad_1.0.apk](https://github.com/hiIamChinese/SideLoad/releases/download/v1.0/SideLoad_1.0.apk) (125 KB)
 
-## 功能
+A silent APK installer built on [Dhizuku](https://github.com/iamr0s/Dhizuku). No root required.
 
-- **静默安装 / 卸载** — 通过 Dhizuku DeviceOwner 通道
-- **三种安装方式** — 系统 / Shizuku / Dhizuku，可切换
-- **多语言** — 中文、English、日本語、한국어、Français、Deutsch、Español、Русский
-- **广播调用** — 命令行触发，无需点按
-- **内嵌测试包** — 自带 5 个测试 APK
+## Features
 
-## 三种安装方式
+- **Silent install / uninstall** — via Dhizuku DeviceOwner channel
+- **Three install modes** — System / Shizuku / Dhizuku, switchable
+- **8 languages** — 中文, English, 日本語, 한국어, Français, Deutsch, Español, Русский
+- **Broadcast trigger** — install from command line, no tapping
+- **Bundled test APKs** — 5 test packages included
 
-| 方式 | 前提 | 静默 |
+## Install Modes
+
+| Mode | Requirement | Silent |
 |---|---|---|
-| 系统安装 | 无 | ❌ 需手动确认 |
-| Shizuku 安装 | 已启动 Shizuku | ✅ |
-| Dhizuku 安装 | 已激活 Dhizuku 并设为 DeviceOwner | ✅ |
+| System | None | ❌ Manual confirm |
+| Shizuku | Shizuku running | ✅ |
+| Dhizuku | Dhizuku activated + set as DeviceOwner | ✅ |
 
-## 构建
+## Build
 
-### 环境要求
+### Requirements
 
 - JDK 17
-- Android SDK：`platforms/android-35`、`build-tools/35.0.0`
+- Android SDK: `platforms/android-35`, `build-tools/35.0.0`
 
-### 步骤
+### Steps
 
 ```sh
-# 1. 准备签名配置
+# 1. Prepare signing config
 cp keystore.properties.example keystore.properties
-# 编辑填入你的 keystore 路径和密码
+# Edit it with your keystore path and password
 
-# 2. 生成 keystore（如果没有）
+# 2. Generate a keystore (if you don't have one)
 keytool -genkeypair -v -keystore keystore.jks -alias mykey \
   -keyalg RSA -keysize 2048 -validity 10000
 
-# 3. 设置 SDK 路径
+# 3. Point to your Android SDK
 export ANDROID_SDK=/path/to/android-sdk
 
-# 4. 构建
+# 4. Build
 sh build.sh
 ```
 
-产物：`out/sideload.apk`
+Output: `out/sideload.apk`
 
-## 命令行调用
+## Command Line Usage
 
 ```sh
-# 先启动应用一次（初始化）
+# Launch the app once first (initialization)
 am start -n com.dhizuku.installer/.MainActivity
 
-# 广播触发安装
+# Trigger install via broadcast
 am broadcast -n com.dhizuku.installer/.SilentCmdRx \
    -a com.dhizuku.installer.SILENT_INSTALL \
    --es path /sdcard/Download/xxx.apk
 
-# 读取结果
+# Read the result
 cat /sdcard/Download/dhizuku_installer/install_out.txt
 ```
 
-## 权限说明
+## Permissions
 
-- `REQUEST_INSTALL_PACKAGES` — 安装 APK
-- `REQUEST_DELETE_PACKAGES` — 卸载 APK
-- `BIND_DEVICE_ADMIN` — DeviceOwner 管理
-- `BIND_ACCESSIBILITY_SERVICE` — 辅助功能（可选）
+- `REQUEST_INSTALL_PACKAGES` — install APKs
+- `REQUEST_DELETE_PACKAGES` — uninstall APKs
+- `BIND_DEVICE_ADMIN` — DeviceOwner management
+- `BIND_ACCESSIBILITY_SERVICE` — accessibility (optional)
 
-## 目录结构
+## Project Structure
 
 ```
 src/com/dhizuku/installer/
-  MainActivity.java        主界面
-  ShareActivity.java       安装弹窗
-  SettingsActivity.java    设置页
-  InstallModeActivity.java 安装方式（三卡片 + 总开关）
-  LanguageActivity.java    语言选择（8 种）
-  PermissionsActivity.java 权限页
-  AboutActivity.java       关于
-  Lang.java                多语言表
-  Zuku.java                Dhizuku DeviceOwner 通道
-  SilentCmdRx.java         广播入口
-  InstallRx.java           结果回执
-  ApkInfo.java             APK 信息读取
-  TestApps.java            内嵌测试包
-  Ui.java                  UI 样式
-  WaveSpinner.java         加载动画
+  MainActivity.java        Main screen
+  ShareActivity.java       Install dialog when receiving an APK
+  SettingsActivity.java    Settings
+  InstallModeActivity.java Install mode (3 cards + master switch)
+  LanguageActivity.java    Language picker (8 languages)
+  PermissionsActivity.java Permissions
+  AboutActivity.java       About
+  Lang.java                Translation tables
+  Zuku.java                Dhizuku DeviceOwner channel
+  SilentCmdRx.java         Broadcast entry point
+  InstallRx.java           Result callback
+  ApkInfo.java             APK info reader
+  TestApps.java            Bundled test packages
+  Ui.java                  Shared UI styles
+  WaveSpinner.java         Loading animation
+
+res/                       Resources
+assets/test/               Bundled test APKs
 ```
 
-## 签名说明
+## Known Limitation
 
-**本项目不包含签名文件。** 首次构建前请自行生成 keystore。
+This app cannot become the system default installer — that entry point is reserved by the system.
 
-请妥善保管 keystore — 丢失后无法为已发布的 APK 提供更新。
+## Signing
+
+**This project does not include a signing key.** Generate your own keystore before your first build.
+
+Keep your keystore safe — if you lose it, you cannot ship updates to an already-published APK.
 
 ## License
 
